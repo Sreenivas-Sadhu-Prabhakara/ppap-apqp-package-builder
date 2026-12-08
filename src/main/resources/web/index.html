@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>PPAP/APQP Package Builder · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> PPAP Package Builder <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your packages are stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Manufacturing · auto components · India</p>
+    <h1>PPAP/APQP package builder</h1>
+    <p class="lede">Hold all eighteen PPAP elements of a part with revision control, check every record against the part's engineering change level and the submission level, and compile an indexed package before it goes to the customer.</p>
+    <div class="who">
+      <span class="pill">Tier-2/3 auto-component suppliers</span>
+      <span class="pill reg">AIAG PPAP · IATF 16949 · customer-specific requirements</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <section class="panel">
+    <h2>Packages</h2>
+    <div class="tablewrap"><table class="board" id="packages"></table></div>
+    <div class="btnrow"><button class="btn ghost" type="button" id="new-package">New package</button></div>
+  </section>
+
+  <section class="panel" id="header-panel" hidden>
+    <h2 id="header-title">New package</h2>
+    <form id="header-form" class="grid2">
+      <div class="field"><label for="h-customer">Customer</label><input type="text" id="h-customer" name="customer" required></div>
+      <div class="field"><label for="h-partNumber">Customer part number</label><input type="text" id="h-partNumber" name="partNumber" required></div>
+      <div class="field"><label for="h-partName">Part name</label><input type="text" id="h-partName" name="partName"></div>
+      <div class="field"><label for="h-drawingNumber">Drawing number</label><input type="text" id="h-drawingNumber" name="drawingNumber"></div>
+      <div class="field"><label for="h-changeLevel">Engineering change level <span class="hint">of the design record; every record is checked against it</span></label><input type="text" id="h-changeLevel" name="changeLevel" required></div>
+      <div class="field"><label for="h-level">Submission level <span class="hint">level 3 unless the customer says otherwise</span></label><select id="h-level" name="level"></select></div>
+      <div class="field"><label for="h-reason">Reason for submission</label><select id="h-reason" name="reason"></select></div>
+      <div class="field"><label for="h-notes">Notes <span class="hint">customer contact, CSR reference, due date</span></label><input type="text" id="h-notes" name="notes"></div>
+      <p class="hint" id="level-desc"></p>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="header-save">Save package</button>
+        <button class="btn ghost danger" type="button" id="delete-package" hidden>Delete package</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" id="package-panel" hidden>
+    <div class="result-primary" id="verdict"></div>
+
+    <h2>Elements</h2>
+    <p class="hint">S = submit to the customer · R = retain at the supplier and make available on request · * = level 4, the customer has to say which. Pick an element to see its revisions.</p>
+    <div class="tablewrap"><table class="board" id="elements"></table></div>
+
+    <div id="element-panel" class="card-ish" hidden>
+      <h3 id="el-title"></h3>
+      <p class="hint" id="el-condition"></p>
+      <div class="tablewrap"><table class="board" id="revisions"></table></div>
+
+      <h4>Add a revision</h4>
+      <form id="rev-form" class="grid3">
+        <div class="field"><label for="r-rev">Revision</label><input type="text" id="r-rev" name="rev" required></div>
+        <div class="field"><label for="r-date">Date on the document</label><input id="r-date" name="date" type="date" required></div>
+        <div class="field"><label for="r-changeLevel">Made against change level</label><input type="text" id="r-changeLevel" name="changeLevel"></div>
+        <div class="field"><label for="r-reference">Kept at <span class="hint">path, binder tab or document number</span></label><input type="text" id="r-reference" name="reference"></div>
+        <div class="field"><label for="r-author">Prepared by</label><input type="text" id="r-author" name="author"></div>
+        <div class="field check"><label><input type="checkbox" id="r-released" name="released" checked> Released</label></div>
+        <div class="btnrow"><button class="btn primary" type="submit">Add revision</button></div>
+      </form>
+
+      <h4>Requirement for this package</h4>
+      <form id="el-form" class="grid3">
+        <div class="field"><label for="e-override">Customer override</label>
+          <select id="e-override" name="override">
+            <option value="">Level default</option>
+            <option value="S">S — submit</option>
+            <option value="R">R — retain</option>
+          </select></div>
+        <div class="field check"><label><input type="checkbox" id="e-na" name="notApplicable"> Not applicable to this part</label></div>
+        <div class="field"><label for="e-naReason">Why not applicable</label><input type="text" id="e-naReason" name="naReason"></div>
+        <div class="btnrow"><button class="btn ghost" type="submit">Save requirement</button></div>
+      </form>
+    </div>
+
+    <h2>Findings</h2>
+    <ul class="findings" id="findings"></ul>
+
+    <h2>Compile</h2>
+    <p class="hint">The index sheet lists the warrant first, then every submitted element with its tab number, then what is retained at your site, then what was ruled not applicable — with the revision, date, change level and location of each document. Print it as the binder cover.</p>
+    <div class="btnrow">
+      <a class="btn primary" id="open-index" target="_blank" rel="noopener">Open printable index</a>
+      <a class="btn ghost" id="csv-index">Download index CSV</a>
+    </div>
+
+    <h2>Submissions</h2>
+    <form id="sub-form" class="grid3">
+      <div class="field"><label for="s-date">Date sent to the customer</label><input id="s-date" type="date" required></div>
+      <div class="btnrow"><button class="btn primary" type="submit" id="sub-save">Record submission</button></div>
+    </form>
+    <p class="hint">Recording freezes which revision of each element went out. It is refused while the package has blockers, or while the last submission is still awaiting the customer.</p>
+    <div id="submissions"></div>
+  </section>
+
+  <div class="note">
+    <p>A checklist aid, not a quality system. The retention/submission defaults are the ones commonly reproduced from the AIAG PPAP manual (4th edition); your customer's own requirements and the current manual govern, which is why every element can be overridden. The tool keeps references to your documents, never the documents themselves.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>Nothing leaves this machine</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

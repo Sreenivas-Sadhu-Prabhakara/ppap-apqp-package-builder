@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>PPAP/APQP Package Builder · Open MSME</title>
+<meta name="description" content="A free, local tool for auto-component suppliers that holds all eighteen PPAP elements of a part with revision control, enforces the submission level, catches records made against an old engineering change level, and compiles an indexed package per part and customer.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> PPAP Package Builder <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Manufacturing · auto components · India</p>
+    <h1>PPAP/APQP package builder for tier-2 and tier-3 suppliers</h1>
+    <p class="lede">A PPAP submission is up to eighteen elements — warrant, FMEAs, control plan, MSA, dimensional results, material certificates — scattered across folders and revisions. A pack that is missing one, or carries a control plan from the last engineering change, comes back rejected and the part does not get paid for. This tool holds every element with revision control, enforces the submission level, and compiles a complete, indexed package per part and customer.</p>
+    <div class="who">
+      <span class="pill">Tier-2/3 auto-component suppliers</span>
+      <span class="pill reg">AIAG PPAP · IATF 16949 cl. 8.3.4.4 · customer-specific requirements</span>
+      <span class="pill">One jar, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>You open a <strong>package</strong> for one customer part number at one engineering change level, and choose the submission level the customer asked for. The package holds all eighteen PPAP elements. For each element you record its revisions — the revision label printed on the document, its date, the engineering change level it was made against, who prepared it, and <em>where the document is kept</em>. The tool never stores the documents themselves.</p>
+
+    <p><strong>It controls revisions.</strong> A revision is a draft until you release it. Labels cannot be reused within an element, released history cannot be deleted, and a release dated before the current revision is refused — so the current revision is always the newest released document, and the superseded ones stay in the history.</p>
+
+    <p><strong>It enforces the submission level.</strong> Each level sets, element by element, what is <strong>submitted</strong> to the customer (S) and what is <strong>retained</strong> at your site and made available on request (R). Retained does not mean optional: a retained element with nothing released is still a blocker. At level 4 the customer defines the requirements, so the tool will not compile until you have recorded S or R against every element. Any element can be overridden for a customer that asks for something different from the default.</p>
+
+    <p><strong>It catches the mis-revisioned pack.</strong> Every record is checked against the part's engineering change level. A control plan made at change level B in a package for change level C is a blocker, named, with both levels. When an engineering change moves the part to a new level, every record not re-issued at that level lights up at once.</p>
+
+    <p><strong>It compiles the package.</strong> One printable index sheet — the binder cover — with the warrant first, then every submitted element with its tab number, then what is retained at your site, then what was ruled not applicable and why; each with the revision, date, change level and location of the document. The same index downloads as CSV. Then you record the submission, which freezes exactly which revision of which element went out, and later the customer's disposition: approved, interim approval or rejected.</p>
+
+    <h2>Who it's for</h2>
+    <p>Tier-2 and tier-3 auto-component suppliers in India — machine shops, forgers, casters, press shops, rubber and plastic moulders — assembling PPAP binders for an OEM or a tier-1 customer, usually with one quality engineer and a shared drive. It is equally useful to a supplier anywhere that submits PPAP.</p>
+
+    <h2>The rules it implements</h2>
+    <h3>The eighteen elements and the five levels</h3>
+    <p>The element list, the five submission levels and the reasons for submission on the warrant follow the <strong>AIAG Production Part Approval Process (PPAP) manual, 4th edition</strong>. Level 3 is the default when the customer has not said otherwise. The default S/R matrix below is the retention/submission table as it is commonly reproduced from that manual. <strong>Your customer's requirements override it</strong>, and the tool lets you override any element of any package — check your customer's supplier manual before relying on a default.</p>
+    <div class="tablewrap">
+    <table class="breakdown">
+      <tr><td><strong>Element</strong></td><td>L1</td><td>L2</td><td>L3</td><td>L4</td><td>L5</td></tr>
+      <tr><td>1 Design records</td><td>R</td><td>S</td><td>S</td><td>*</td><td>R</td></tr>
+      <tr><td>2 Authorized engineering change documents</td><td>R</td><td>S</td><td>S</td><td>*</td><td>R</td></tr>
+      <tr><td>3 Customer engineering approval</td><td>R</td><td>R</td><td>S</td><td>*</td><td>R</td></tr>
+      <tr><td>4 Design FMEA</td><td>R</td><td>R</td><td>S</td><td>*</td><td>R</td></tr>
+      <tr><td>5 Process flow diagram</td><td>R</td><td>R</td><td>S</td><td>*</td><td>R</td></tr>
+      <tr><td>6 Process FMEA</td><td>R</td><td>R</td><td>S</td><td>*</td><td>R</td></tr>
+      <tr><td>7 Control plan</td><td>R</td><td>R</td><td>S</td><td>*</td><td>R</td></tr>
+      <tr><td>8 Measurement system analysis studies</td><td>R</td><td>R</td><td>S</td><td>*</td><td>R</td></tr>
+      <tr><td>9 Dimensional results</td><td>R</td><td>S</td><td>S</td><td>*</td><td>R</td></tr>
+      <tr><td>10 Material / performance test results</td><td>R</td><td>S</td><td>S</td><td>*</td><td>R</td></tr>
+      <tr><td>11 Initial process studies</td><td>R</td><td>R</td><td>S</td><td>*</td><td>R</td></tr>
+      <tr><td>12 Qualified laboratory documentation</td><td>R</td><td>S</td><td>S</td><td>*</td><td>R</td></tr>
+      <tr><td>13 Appearance approval report</td><td>S</td><td>S</td><td>S</td><td>*</td><td>R</td></tr>
+      <tr><td>14 Sample production parts</td><td>R</td><td>S</td><td>S</td><td>*</td><td>R</td></tr>
+      <tr><td>15 Master sample</td><td>R</td><td>R</td><td>R</td><td>*</td><td>R</td></tr>
+      <tr><td>16 Checking aids</td><td>R</td><td>R</td><td>R</td><td>*</td><td>R</td></tr>
+      <tr><td>17 Customer-specific requirements records</td><td>R</td><td>R</td><td>S</td><td>*</td><td>R</td></tr>
+      <tr><td>18 Part submission warrant</td><td>S</td><td>S</td><td>S</td><td>S</td><td>R</td></tr>
+    </table>
+    </div>
+    <p>S = submit to the customer and retain a copy · R = retain at the supplier and make available on request · * = the customer defines it (level 4). At level 5 everything is reviewed at your manufacturing site.</p>
+
+    <h3>What may be ruled not applicable</h3>
+    <p>Only elements the manual makes conditional — engineering change documents (for changes not yet in the design record), customer engineering approval (when required), design FMEA (when you are design-responsible), initial process studies (for designated special characteristics), the appearance approval report (for designated appearance items), checking aids, and customer-specific requirement records — and only with a written reason, which is printed on the index. Process FMEA, control plan, MSA, dimensional results and the warrant cannot be waved off.</p>
+
+    <h3>IATF 16949</h3>
+    <p><strong>IATF 16949:2016, clause 8.3.4.4 (product approval process)</strong> requires the organisation to have a product and manufacturing approval process that conforms to the requirements the customer defines. PPAP is the process most automotive customers define. That is why customer-specific requirements win over every default in this tool.</p>
+
+    <h3>Checks the tool adds, labelled as its own</h3>
+    <p>Two checks are this tool's consistency rules rather than quotations from a manual: a record with no change level, a future date or no storage location is a <em>warning</em>; and a warrant dated before the newest record behind it is a warning to re-sign the warrant after the last record changes, because the warrant declares the records complete.</p>
+
+    <h2>Worked example</h2>
+    <p>Bracket AM-1001 for Acme Motors, level 3, engineering change level C. All eighteen elements released at level C on 20 November, warrant signed on 1 December. The index compiles as ready: sixteen tabs, warrant at tab 1, master sample and checking aids retained. Then the customer issues change level D.</p>
+    <pre>Package P1 · level 3 · change level D
+NOT READY — 18 blockers
+
+blocker  element 1: Design records rev A was made against change level C,
+         but the part is at change level D.
+blocker  element 7: Control plan rev A was made against change level C,
+         but the part is at change level D.
+...</pre>
+    <p>You re-issue each affected record at level D as a new revision. The level-C revisions stay in the history as superseded. If the customer says the appearance report is not needed for a functional bracket, you mark element 13 not applicable with that reason and it moves to the bottom of the index. When the index is clean, <em>Record submission</em> freezes it as submission 2 — and it is refused while submission 1 is still awaiting the customer's disposition.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One jar, nothing outside the JDK — no Spring, no runtime dependencies. With Java 21 or later and Maven:</p>
+    <pre>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/ppap-apqp-package-builder
+cd ppap-apqp-package-builder
+mvn -q package
+java -jar target/ppap-apqp-package-builder.jar
+
+# choose a different port or data file
+java -jar target/ppap-apqp-package-builder.jar -addr 127.0.0.1:8137 -data ~/ppap.json
+
+# run the tests
+mvn -q test</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file at the path given by <code>-data</code>, shown in the interface. Writes are atomic — a temporary file in the same folder, renamed into place — with owner-only permissions, and a refused change is rolled back so memory and disk never disagree. Back it up by copying the file.</p>
+    <p><strong>No document is uploaded or stored.</strong> Each revision holds a reference to where the document is kept — a path, a binder tab, a document-control number. The tool makes no outbound network call of any kind: no account, no telemetry, no update check, no third-party script or font, no connection to any customer portal.</p>
+
+    <h2>Scope and accuracy</h2>
+    <div class="note">
+      <p>This is a checklist and revision-control aid, not a quality management system and not the AIAG manual. It does not reproduce the AIAG warrant or report forms, does not calculate Ppk, Cpk or gauge R&amp;R (record the study as element 8 or 11), does not plan APQP phases or timing, does not handle the bulk-material requirements checklist, and submits nothing to any customer portal. It knows only what you typed in: a record dated or labelled wrongly stays wrong.</p>
+      <p>The default S/R matrix is the one commonly reproduced from the PPAP 4th edition retention/submission table. Confirm it against the current manual and your customer's supplier quality manual; override any element where they differ.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
